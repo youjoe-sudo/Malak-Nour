@@ -1,0 +1,203 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #0277bd 0%, #4fc3f7 100%);
+    padding: 20px;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Header styles */
+header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 3px solid #8FD9FB;
+    padding-bottom: 30px;
+    animation: slideInLeft 1s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.photo-placeholder {
+    width: 180px;
+    height: 180px;
+    border: 4px solid #8FD9FB;
+    border-radius: 50%;
+    margin-right: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #8FD9FB, #b3e5fc);
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(143, 217, 251, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-placeholder:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(143, 217, 251, 0.4);
+}
+
+#profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.header-info h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    color: #0277bd;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+    to { text-shadow: 2px 2px 8px rgba(143, 217, 251, 0.5); }
+}
+
+.contact {
+    font-size: 1.2em;
+}
+
+.contact-link {
+    color: #0277bd;
+    text-decoration: none;
+    margin-right: 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.contact-link:hover {
+    color: #4fc3f7;
+    transform: translateY(-2px);
+}
+
+/* Section styles */
+section {
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #8FD9FB;
+    border-bottom: 2px solid #8FD9FB;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #8FD9FB, #4fc3f7);
+    animation: expandWidth 1s ease-out;
+}
+
+@keyframes expandWidth {
+    from { width: 0; }
+    to { width: 50px; }
+}
+
+.about p {
+    font-size: 1.2em;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* Experience styles */
+.job {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(2, 119, 189, 0.1), rgba(79, 195, 247, 0.05));
+    border-left: 5px solid #8FD9FB;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.job:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(143, 217, 251, 0.2);
+}
+
+.job h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.job p {
+    color: #555;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .photo-placeholder {
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+
+    .container {
+        padding: 30px;
+    }
+
+    .header-info h1 {
+        font-size: 2.5em;
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+}
